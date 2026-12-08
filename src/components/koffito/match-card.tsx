@@ -1,4 +1,3 @@
-import { Image } from "expo-image";
 import { View } from "react-native";
 import Animated, {
   FadeInUp,
@@ -44,10 +43,10 @@ export function MatchCard({
   }));
 
   const handleConnect = () => {
-    pulse.value = withSequence(
+    pulse.set(withSequence(
       withSpring(1, motion.spring),
       withTiming(0, { duration: motion.slow }),
-    );
+    ));
     onConnect?.();
   };
 

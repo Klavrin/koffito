@@ -83,10 +83,10 @@ function TabBarButton({
 
   // Icon grows, then springs back to its original size.
   const handlePress = () => {
-    scale.value = withSequence(
+    scale.set(withSequence(
       withTiming(1.25, { duration: motion.fast / 2 }),
       withSpring(1, motion.spring),
-    );
+    ));
     onPress();
   };
 

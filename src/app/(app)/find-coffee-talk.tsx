@@ -15,12 +15,14 @@ import {
 } from "@/components/ui";
 import { useEvents } from "@/context/events";
 import { isUpcoming } from "@/data/events";
+import { useAction } from "@/hooks/use-action";
 import { dayKey, formatDate, formatTime } from "@/lib/date";
 import { goBack } from "@/lib/navigation";
 
 export default function FindCoffeeTalkPage() {
   const { events, joinEvent, leaveEvent } = useEvents();
   const toast = useToast();
+  const run = useAction();
   const [selectedDay, setSelectedDay] = useState<string>();
 
   const available = events
@@ -34,8 +36,8 @@ export default function FindCoffeeTalkPage() {
     ? available.filter((event) => dayKey(event.date) === selectedDay)
     : available;
 
-  const handleJoin = (eventId: string) => {
-    joinEvent(eventId);
+  const handleJoin = async (eventId: string) => {
+    if (!(await run(() => joinEvent(eventId), "Could not join"))) return;
     toast.show({
       title: "Event joined",
       message:
@@ -44,8 +46,8 @@ export default function FindCoffeeTalkPage() {
     });
   };
 
-  const handleCancel = (eventId: string) => {
-    leaveEvent(eventId);
+  const handleCancel = async (eventId: string) => {
+    if (!(await run(() => leaveEvent(eventId), "Could not cancel"))) return;
     toast.show({
       title: "Event cancelled",
       message: "You can join another time whenever you are ready.",
@@ -76,7 +78,7 @@ export default function FindCoffeeTalkPage() {
           {joinedCount > 0 && (
             <Card padding="sm" className="border border-primary">
               <Text variant="label" tone="primary">
-                You've joined {joinedCount} coffee talk
+                You’ve joined {joinedCount} coffee talk
                 {joinedCount === 1 ? "" : "s"}
               </Text>
             </Card>

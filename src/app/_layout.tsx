@@ -64,6 +64,7 @@ function RootNavigator() {
       </Stack.Protected>
       {/* DEV ONLY — unguarded so it is reachable in either session state. */}
       <Stack.Screen name="dev" />
+      <Stack.Screen name="oauth-callback" />
     </Stack>
   );
 }
