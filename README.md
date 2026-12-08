@@ -25,6 +25,15 @@ In the output, you'll find options to open the app in a
 
 You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
 
+## Backend
+
+The app talks to the Koffito API (`../Koffito-Backend`), the same one the web app uses.
+Copy `.env.example` to `.env` and set `EXPO_PUBLIC_API_URL`. The refresh token is kept in
+the device keychain (expo-secure-store); on Expo web it is kept in memory only.
+
+Email links (confirm email, reset password) open the web app; Google sign-in needs the
+backend's Google credentials and returns to the app via `koffito://oauth-callback`.
+
 ## Get a fresh project
 
 When you're ready, run:

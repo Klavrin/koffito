@@ -55,17 +55,18 @@ export function BottomSheet({
   // Keep the native modal mounted until the closing animation has finished.
   useEffect(() => {
     if (visible) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- mount first so the open animation has something to move
       setMounted(true);
-      translateY.value = screenHeight;
-      translateY.value = withTiming(0, { duration: motion.slow, easing: Easing.out(Easing.cubic) });
+      translateY.set(screenHeight);
+      translateY.set(withTiming(0, { duration: motion.slow, easing: Easing.out(Easing.cubic) }));
     } else if (mounted) {
-      translateY.value = withTiming(
+      translateY.set(withTiming(
         screenHeight,
         { duration: motion.base, easing: Easing.in(Easing.cubic) },
         (finished) => {
           if (finished) scheduleOnRN(setMounted, false);
         },
-      );
+      ));
     }
   }, [visible]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -73,13 +74,13 @@ export function BottomSheet({
     .enabled(dismissible)
     .activeOffsetY(8)
     .onUpdate((event) => {
-      translateY.value = Math.max(0, event.translationY);
+      translateY.set(Math.max(0, event.translationY));
     })
     .onEnd((event) => {
       if (event.translationY > DISMISS_DISTANCE || event.velocityY > DISMISS_VELOCITY) {
         scheduleOnRN(onClose);
       } else {
-        translateY.value = withTiming(0, { duration: motion.base, easing: Easing.out(Easing.cubic) });
+        translateY.set(withTiming(0, { duration: motion.base, easing: Easing.out(Easing.cubic) }));
       }
     });
 

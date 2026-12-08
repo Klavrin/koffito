@@ -13,10 +13,10 @@ export function usePressScale(scaleTo: number = motion.pressScale) {
   return {
     animatedStyle,
     onPressIn: () => {
-      scale.value = withSpring(scaleTo, motion.spring);
+      scale.set(withSpring(scaleTo, motion.spring));
     },
     onPressOut: () => {
-      scale.value = withSpring(1, motion.spring);
+      scale.set(withSpring(1, motion.spring));
     },
   };
 }
